@@ -119,8 +119,17 @@ voith-backend-task/
 
 ### Step 1: Clone the Repository
 
+**Using SSH:**
+
 ```bash
-git clone <repository-url>
+git clone git@github.com:MysticMilan369/voith-backend-task.git
+cd voith-backend-task
+```
+
+**Using HTTPS:**
+
+```bash
+git clone https://github.com/MysticMilan369/voith-backend-task.git
 cd voith-backend-task
 ```
 
