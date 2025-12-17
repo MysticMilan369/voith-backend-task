@@ -1,0 +1,57 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum UserStatus {
+  ACTIVE
+  BLOCKED
+  DELETED
+}
+
+enum UserRole {
+  ADMIN
+  USER
+}
+
+model User {
+  id           String     @id @default(cuid())
+  username     String     @unique @db.VarChar(30)
+  email        String     @unique @db.VarChar(255)
+  passwordHash String     @db.VarChar(255) @map("password_hash")
+  role         UserRole   @default(USER)
+  status       UserStatus @default(ACTIVE)
+  createdAt    DateTime   @default(now()) @map("created_at")
+  updatedAt    DateTime   @updatedAt @map("updated_at")
+
+  @@map("users")
+}
+
+model Car {
+  id                   Int      @id @default(autoincrement())
+  makeName             String   @db.VarChar(100) @map("make_name")
+  modelName            String   @db.VarChar(100) @map("model_name")
+  trimName             String?  @db.VarChar(200) @map("trim_name")
+  trimDescription      String?  @db.Text @map("trim_description")
+  engineType           String   @db.VarChar(50) @map("engine_type")
+  engineFuelType       String?  @db.VarChar(100) @map("engine_fuel_type")
+  engineCylinders      String?  @db.VarChar(10) @map("engine_cylinders")
+  engineSize           Float?   @map("engine_size")
+  engineHorsepowerHp   Int?     @map("engine_horsepower_hp")
+  engineHorsepowerRpm  Int?     @map("engine_horsepower_rpm")
+  engineDriveType      String?  @db.VarChar(50) @map("engine_drive_type")
+  bodyType             String   @db.VarChar(50) @map("body_type")
+  bodyDoors            Int?     @map("body_doors")
+  bodySeats            Int?     @map("body_seats")
+  createdAt            DateTime @default(now()) @map("created_at")
+  updatedAt            DateTime @updatedAt @map("updated_at")
+
+  @@map("cars")
+  @@index([makeName])
+  @@index([modelName])
+  @@index([engineType])
+  @@index([bodyType])
+}

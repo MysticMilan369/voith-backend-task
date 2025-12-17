@@ -1,0 +1,158 @@
+{
+  "info": {
+    "_postman_id": "voith-backend-api",
+    "name": "Voith Backend API",
+    "description": "Car Management API\n\n## Setup\n1. Run 'Login' first - token auto-saved\n2. Admin: admin@example.com / Admin@123",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/health", "host": ["{{baseUrl}}"], "path": ["health"] }
+      }
+    },
+    {
+      "name": "Login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code === 200) {",
+              "    const res = pm.response.json();",
+              "    if (res.data && res.data.token) {",
+              "        pm.collectionVariables.set('token', res.data.token);",
+              "    }",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"Admin@123\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/auth/login",
+          "host": ["{{baseUrl}}"],
+          "path": ["auth", "login"]
+        }
+      }
+    },
+    {
+      "name": "Cars",
+      "item": [
+        {
+          "name": "Get All Cars",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/cars", "host": ["{{baseUrl}}"], "path": ["cars"] }
+          }
+        },
+        {
+          "name": "Get All Cars (with pagination)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/cars?limit=5&offset=0",
+              "host": ["{{baseUrl}}"],
+              "path": ["cars"],
+              "query": [
+                { "key": "limit", "value": "5" },
+                { "key": "offset", "value": "0" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get All Cars (with search)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/cars?search=Toyota",
+              "host": ["{{baseUrl}}"],
+              "path": ["cars"],
+              "query": [{ "key": "search", "value": "Toyota" }]
+            }
+          }
+        },
+        {
+          "name": "Get Car by ID",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/cars/1", "host": ["{{baseUrl}}"], "path": ["cars", "1"] }
+          }
+        },
+        {
+          "name": "Create Car",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"makeName\": \"Toyota\",\n  \"modelName\": \"Camry\",\n  \"trimName\": \"XLE Premium\",\n  \"trimDescription\": \"4dr Sedan (2.5L 4cyl 8A)\",\n  \"engineType\": \"Gas\",\n  \"engineFuelType\": \"Premium Unleaded\",\n  \"engineCylinders\": \"4\",\n  \"engineSize\": 2.5,\n  \"engineHorsepowerHp\": 203,\n  \"engineHorsepowerRpm\": 6600,\n  \"engineDriveType\": \"Front Wheel Drive\",\n  \"bodyType\": \"Sedan\",\n  \"bodyDoors\": 4,\n  \"bodySeats\": 5\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/cars", "host": ["{{baseUrl}}"], "path": ["cars"] }
+          }
+        },
+        {
+          "name": "Update Car",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"engineHorsepowerHp\": 250\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/cars/1", "host": ["{{baseUrl}}"], "path": ["cars", "1"] }
+          }
+        },
+        {
+          "name": "Delete Car",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/cars/1", "host": ["{{baseUrl}}"], "path": ["cars", "1"] }
+          }
+        },
+        {
+          "name": "Upload CSV",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [{ "key": "file", "type": "file", "src": "" }]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/cars/upload-csv",
+              "host": ["{{baseUrl}}"],
+              "path": ["cars", "upload-csv"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
